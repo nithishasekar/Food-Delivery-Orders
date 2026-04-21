@@ -19,11 +19,24 @@ const Orders = () => {
   };
 
   if (state.loading) {
-    return <div style={styles.container}>Loading orders...</div>;
+    return (
+      <div style={styles.container}>
+        <h1>Loading orders...</h1>
+        <p style={{ color: '#666' }}>Authenticating and fetching data...</p>
+      </div>
+    );
   }
 
   if (state.error) {
-    return <div style={styles.container}>Error: {state.error}</div>;
+    return (
+      <div style={styles.container}>
+        <h1>❌ Error</h1>
+        <p style={{ color: '#d32f2f', fontWeight: 'bold' }}>{state.error}</p>
+        <p style={{ marginTop: '12px', fontSize: '14px', color: '#666' }}>
+          Check the browser console (F12) for more details.
+        </p>
+      </div>
+    );
   }
 
   return (
