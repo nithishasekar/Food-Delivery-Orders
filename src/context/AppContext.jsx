@@ -4,7 +4,7 @@ import { getToken, getDataset } from '../services/api';
 
 export const AppContext = createContext();
 
-// Set your Student ID here
+
 const STUDENT_ID = 'E0423036'; 
 const PASSWORD = '241341';
 
