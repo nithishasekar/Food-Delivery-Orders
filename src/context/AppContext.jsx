@@ -5,8 +5,9 @@ import { getToken, getDataset } from '../services/api';
 export const AppContext = createContext();
 
 
-const STUDENT_ID = 'E0423036'; 
+const STUDENT_ID = 'E0423036';
 const PASSWORD = '241341';
+const SET = 'setA';
 
 export const AppProvider = ({ children }) => {
   const [state, dispatch] = useReducer(AppReducer, {
@@ -21,7 +22,7 @@ export const AppProvider = ({ children }) => {
     const fetchData = async () => {
       try {
         // Step 1: Get token (with set parameter)
-        const tokenResponse = await getToken(STUDENT_ID, PASSWORD, 'setA');
+        const tokenResponse = await getToken(STUDENT_ID, PASSWORD, SET);
 
         // Step 2: Get dataset
         const data = await getDataset();
